@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SwiftRide — Bus Ticketing</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#" class="logo" onclick="showPage('home')">
+      <span class="logo-icon">🚌</span>
+      <span class="logo-text">Swift<em>Ride</em></span>
+    </a>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" onclick="showPage('home')" class="nav-link active">Home</a></li>
+      <li><a href="#" onclick="showPage('home'); setTimeout(()=>document.getElementById('searchSection').scrollIntoView({behavior:'smooth'}),100)" class="nav-link">Book</a></li>
+      <li><a href="#" onclick="showPage('routes')" class="nav-link">Routes</a></li>
+      <li><a href="#" onclick="showPage('contact')" class="nav-link">Contact</a></li>
+      <li><a href="#" onclick="showPage('mybookings')" class="nav-link nav-cta">My Tickets</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===== HOME PAGE ===== -->
+<div id="page-home" class="page active">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-shape s1"></div>
+      <div class="hero-shape s2"></div>
+      <div class="hero-shape s3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">🇺🇬 Uganda's #1 Bus Network</div>
+      <h1 class="hero-title">
+        Travel Smarter,<br/><em>Ride Faster</em>
+      </h1>
+      <p class="hero-sub">Book seats on hundreds of daily routes across Uganda. Fast, safe, and affordable.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">200+</span><span class="stat-label">Daily Routes</span></div>
+      <div class="stat"><span class="stat-num">50k+</span><span class="stat-label">Happy Riders</span></div>
+      <div class="stat"><span class="stat-num">98%</span><span class="stat-label">On Time</span></div>
+    </div>
+  </section>
+
+  <!-- Search -->
+  <section class="search-section" id="searchSection">
+    <div class="search-card">
+      <h2 class="search-title">Find Your Bus</h2>
+      <form class="search-form" onsubmit="searchBuses(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>From</label>
+            <div class="input-wrap">
+              <span class="input-icon">📍</span>
+              <select id="fromCity" required>
+                <option value="">Select city</option>
+                <option>Kampala</option>
+                <option>Entebbe</option>
+                <option>Jinja</option>
+                <option>Gulu</option>
+                <option>Mbarara</option>
+                <option>Fort Portal</option>
+                <option>Mbale</option>
+                <option>Masaka</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="swap-btn" onclick="swapCities()" title="Swap">⇄</button>
+          <div class="form-group">
+            <label>To</label>
+            <div class="input-wrap">
+              <span class="input-icon">🏁</span>
+              <select id="toCity" required>
+                <option value="">Select city</option>
+                <option>Kampala</option>
+                <option>Entebbe</option>
+                <option>Jinja</option>
+                <option>Gulu</option>
+                <option>Mbarara</option>
+                <option>Fort Portal</option>
+                <option>Mbale</option>
+                <option>Masaka</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Date</label>
+            <div class="input-wrap">
+              <span class="input-icon">📅</span>
+              <input type="date" id="travelDate" required min="" />
+            </div>
+          </div>
+          <button type="submit" class="search-btn">Search Buses</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Featured Routes -->
+  <section class="featured-section">
+    <div class="section-header">
+      <h2>Popular Routes</h2>
+      <p>Most booked routes this week</p>
+    </div>
+    <div class="routes-grid" id="featuredRoutes"></div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="why-section">
+    <div class="section-header">
+      <h2>Why SwiftRide?</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Instant Booking</h3>
+        <p>Book your seat in under 60 seconds. No queues, no hassle.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3>Safe Travel</h3>
+        <p>All buses are vetted and drivers are certified professionals.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💳</div>
+        <h3>Best Prices</h3>
+        <p>Competitive fares with zero hidden charges.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📲</div>
+        <h3>Digital Ticket</h3>
+        <p>Get your e-ticket instantly. Print or show on phone.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== SEARCH RESULTS PAGE ===== -->
+<div id="page-results" class="page">
+  <div class="page-wrapper">
+    <div class="page-header">
+      <button class="back-btn" onclick="showPage('home')">← Back</button>
+      <div>
+        <h2 id="resultsTitle">Available Buses</h2>
+        <p id="resultsSubtitle" class="page-sub"></p>
+      </div>
+    </div>
+    <div id="busResults" class="bus-grid"></div>
+  </div>
+</div>
+
+<!-- ===== SEAT SELECTION PAGE ===== -->
+<div id="page-seats" class="page">
+  <div class="page-wrapper">
+    <div class="page-header">
+      <button class="back-btn" onclick="showPage('results')">← Back</button>
+      <div>
+        <h2 id="busNameDisplay">Select Seats</h2>
+        <p id="busInfoDisplay" class="page-sub"></p>
+      </div>
+    </div>
+    <div class="seat-layout-wrapper">
+      <div class="bus-diagram">
+        <div class="bus-front">
+          <div class="steering">🚌</div>
+          <div class="driver-label">Driver</div>
+        </div>
+        <div class="seat-grid" id="seatGrid"></div>
+        <div class="seat-legend">
+          <div class="legend-item"><div class="legend-box available"></div> Available</div>
+          <div class="legend-item"><div class="legend-box booked"></div> Booked</div>
+          <div class="legend-item"><div class="legend-box selected"></div> Selected</div>
+        </div>
+      </div>
+      <div class="seat-summary-panel">
+        <h3>Booking Summary</h3>
+        <div class="summary-row"><span>Route</span><span id="summRoute">—</span></div>
+        <div class="summary-row"><span>Date</span><span id="summDate">—</span></div>
+        <div class="summary-row"><span>Departure</span><span id="summDep">—</span></div>
+        <div class="summary-row"><span>Price/seat</span><span id="summPricePerSeat">—</span></div>
+        <div class="summary-divider"></div>
+        <div class="summary-row"><span>Selected Seats</span><span id="summSeats">None</span></div>
+        <div class="summary-row total-row"><span>Total</span><span id="summTotal">UGX 0</span></div>
+        <button class="proceed-btn" onclick="proceedToBooking()" id="proceedBtn" disabled>
+          Proceed to Booking
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== BOOKING FORM PAGE ===== -->
+<div id="page-booking" class="page">
+  <div class="page-wrapper page-narrow">
+    <div class="page-header">
+      <button class="back-btn" onclick="showPage('seats')">← Back</button>
+      <div>
+        <h2>Passenger Details</h2>
+        <p class="page-sub">Complete your booking</p>
+      </div>
+    </div>
+    <div class="booking-layout">
+      <form class="booking-form" id="bookingForm" onsubmit="confirmBooking(event)">
+        <div class="form-section-title">Your Information</div>
+        <div class="field-group">
+          <label>Full Name *</label>
+          <input type="text" id="passengerName" placeholder="e.g. John Mukasa" required />
+          <span class="field-error" id="nameError"></span>
+        </div>
+        <div class="field-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="passengerPhone" placeholder="+256 7XX XXX XXX" required />
+          <span class="field-error" id="phoneError"></span>
+        </div>
+        <div class="field-group">
+          <label>Email Address *</label>
+          <input type="email" id="passengerEmail" placeholder="you@email.com" required />
+          <span class="field-error" id="emailError"></span>
+        </div>
+        <div class="form-section-title">Trip Summary</div>
+        <div class="booking-summary-box" id="bookingSummaryBox"></div>
+        <button type="submit" class="proceed-btn" style="width:100%; margin-top:1.5rem;">
+          Confirm Booking →
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CONFIRMATION PAGE ===== -->
+<div id="page-confirmation" class="page">
+  <div class="page-wrapper page-narrow">
+    <div class="confirm-card" id="confirmCard">
+      <div class="confirm-icon">✅</div>
+      <h2 class="confirm-title">Booking Confirmed!</h2>
+      <p class="confirm-sub">Your ticket is ready. Have a great journey!</p>
+
+      <div class="ticket-receipt" id="ticketReceipt">
+        <div class="ticket-header">
+          <div class="ticket-logo">🚌 SwiftRide</div>
+          <div class="ticket-ref" id="ticketRef">REF: —</div>
+        </div>
+        <div class="ticket-body">
+          <div class="ticket-route" id="ticketRoute">—</div>
+          <div class="ticket-details" id="ticketDetails"></div>
+        </div>
+        <div class="ticket-footer">
+          <div class="ticket-barcode">
+            <div id="barcodeLines"></div>
+          </div>
+          <p class="ticket-terms">Show this ticket to the driver. Valid for selected date only.</p>
+        </div>
+      </div>
+
+      <div class="confirm-actions">
+        <button class="proceed-btn" onclick="printTicket()">🖨️ Print Ticket</button>
+        <button class="outline-btn" onclick="showPage('mybookings')">My Bookings</button>
+        <button class="outline-btn" onclick="showPage('home')">Book Another</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MY BOOKINGS PAGE ===== -->
+<div id="page-mybookings" class="page">
+  <div class="page-wrapper">
+    <div class="page-header">
+      <button class="back-btn" onclick="showPage('home')">← Home</button>
+      <div>
+        <h2>My Bookings</h2>
+        <p class="page-sub">All your booked tickets</p>
+      </div>
+    </div>
+    <div id="myBookingsList" class="my-bookings-grid"></div>
+  </div>
+</div>
+
+<!-- ===== ROUTES PAGE ===== -->
+<div id="page-routes" class="page">
+  <div class="page-wrapper">
+    <div class="section-header" style="text-align:left; padding:0 0 2rem;">
+      <h2>All Routes</h2>
+      <p>Explore all available routes across Uganda</p>
+    </div>
+    <div class="all-routes-grid" id="allRoutesGrid"></div>
+  </div>
+</div>
+
+<!-- ===== CONTACT PAGE ===== -->
+<div id="page-contact" class="page">
+  <div class="page-wrapper page-narrow">
+    <div class="section-header" style="text-align:left; padding:0 0 2rem;">
+      <h2>Contact Us</h2>
+      <p>We're here to help 24/7</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h4>Phone</h4>
+            <p>+256 700 123 456</p>
+            <p>+256 780 654 321</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div>
+            <h4>Email</h4>
+            <p>support@swiftride.ug</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h4>Office</h4>
+            <p>Plot 14, Kampala Road<br/>Kampala, Uganda</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <h4>Hours</h4>
+            <p>Mon–Sat: 6am – 10pm<br/>Sun: 8am – 6pm</p>
+          </div>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="sendContactMsg(event)">
+        <div class="field-group">
+          <label>Name</label>
+          <input type="text" placeholder="Your name" required/>
+        </div>
+        <div class="field-group">
+          <label>Email</label>
+          <input type="email" placeholder="your@email.com" required/>
+        </div>
+        <div class="field-group">
+          <label>Message</label>
+          <textarea rows="5" placeholder="How can we help?" required></textarea>
+        </div>
+        <button type="submit" class="proceed-btn" style="width:100%;">Send Message</button>
+        <div id="contactSuccess" class="contact-success" style="display:none">✅ Message sent! We'll respond within 24 hours.</div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <div class="logo" style="font-size:1.4rem">🚌 Swift<em>Ride</em></div>
+      <p>Uganda's most trusted bus ticketing platform. Safe, fast, affordable.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#" onclick="showPage('home')">Home</a></li>
+        <li><a href="#" onclick="showPage('routes')">Routes</a></li>
+        <li><a href="#" onclick="showPage('mybookings')">My Tickets</a></li>
+        <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <p>📞 +256 700 123 456</p>
+      <p>📧 support@swiftride.ug</p>
+      <p>📍 Kampala, Uganda</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 SwiftRide Uganda. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
